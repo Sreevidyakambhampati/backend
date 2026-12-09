@@ -1,0 +1,11 @@
+target/
+.env
+.env.*
+!.env.example
+!deploy/.env.production.example
+deploy/.env
+data/
+*.log
+.idea/
+*.pem
+*.key

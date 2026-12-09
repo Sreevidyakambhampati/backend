@@ -1,0 +1,10 @@
+**/target
+data
+.env
+.env.*
+!.env.example
+*.log
+.idea
+scripts
+docker
+deploy

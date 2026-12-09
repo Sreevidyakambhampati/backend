@@ -1,0 +1,57 @@
+# Rendered by deploy/scripts/nginx-render.sh from deploy/domains.env -> /etc/nginx/sites-available/my-website.conf
+limit_req_zone $binary_remote_addr zone=api_general:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=api_login:10m rate=10r/m;
+limit_req_status 429;
+
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${SITE_HOST} www.${SITE_HOST} ${ADMIN_HOST} ${API_HOST};
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name ${SITE_HOST} www.${SITE_HOST};
+    include snippets/my-website-common.conf;
+    root /var/www/my-website/user;
+    set $csp "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://${API_HOST}; connect-src 'self' https://${API_HOST}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+    include snippets/my-website-security.conf;
+    location /assets/ { expires 1y; add_header Cache-Control "public, immutable" always; include snippets/my-website-security.conf; try_files $uri =404; }
+    location / { try_files $uri $uri/ /index.html; add_header Cache-Control "no-cache" always; include snippets/my-website-security.conf; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name ${ADMIN_HOST};
+    include snippets/my-website-common.conf;
+    root /var/www/my-website/admin;
+    set $csp "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://${API_HOST} https://${SITE_HOST}; connect-src 'self' https://${API_HOST}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+    include snippets/my-website-security.conf;
+    location /assets/ { expires 1y; add_header Cache-Control "public, immutable" always; include snippets/my-website-security.conf; try_files $uri =404; }
+    location / { try_files $uri $uri/ /index.html; add_header Cache-Control "no-cache" always; include snippets/my-website-security.conf; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name ${API_HOST};
+    include snippets/my-website-common.conf;
+    client_max_body_size 16m;
+    set $csp "default-src 'none'; frame-ancestors 'none'";
+    include snippets/my-website-security.conf;
+
+    location = / { return 404; }
+    location /api/v1/auth/login { limit_req zone=api_login burst=5 nodelay; include snippets/my-website-proxy.conf; }
+    location /api/v1/auth/forgot-password { limit_req zone=api_login burst=3 nodelay; include snippets/my-website-proxy.conf; }
+    location /api/v1/ { limit_req zone=api_general burst=40 nodelay; include snippets/my-website-proxy.conf; }
+    location / { return 404; }
+}

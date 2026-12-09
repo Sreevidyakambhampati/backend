@@ -1,0 +1,128 @@
+# Production stack for the Hostinger VPS (KVM 2: 2 vCPU, 8 GB).  Used by deploy/scripts/deploy.sh — run from /opt/my-website.
+#   - Only the gateway is published, and only on 127.0.0.1 (Nginx on the host is the public entry point).
+#   - MySQL is reachable only inside the private "backend" network.
+#   - Data lives OUTSIDE the containers: MySQL in an external volume, images and attachments in host directories.
+#     Never run "docker compose down -v"; the external volume is not deleted by compose anyway.
+#   - Every JVM has an explicit heap (-Xmx) below its container memory limit.
+name: my-website
+
+x-app: &app
+  restart: unless-stopped
+  env_file: .env
+  networks: [backend]
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+  depends_on:
+    mysql: { condition: service_healthy }
+
+x-db-env: &db-env
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  TRUSTED_PROXY_HOPS: "2"   # Nginx -> gateway -> service
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      TZ: UTC
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my-website.cnf:ro
+    networks: [backend]
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+  auth-service:
+    <<: *app
+    image: my-website/auth-service:${IMAGE_TAG:-latest}
+    environment:
+      <<: *db-env
+      JAVA_OPTS: -Xmx256m -Xss512k -XX:+UseSerialGC -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError
+    mem_limit: 512m
+    healthcheck: &hc
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9081/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  content-service:
+    <<: *app
+    image: my-website/content-service:${IMAGE_TAG:-latest}
+    environment:
+      <<: *db-env
+      UPLOAD_DIR: /data/uploads
+      JAVA_OPTS: -Xmx320m -Xss512k -XX:+UseSerialGC -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError
+    volumes:
+      - /var/www/my-website/uploads:/data/uploads
+    mem_limit: 640m
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9082/actuator/health | grep -q UP"]
+
+  engagement-service:
+    <<: *app
+    image: my-website/engagement-service:${IMAGE_TAG:-latest}
+    environment:
+      <<: *db-env
+      ATTACHMENT_DIR: /data/attachments
+      CONTENT_SERVICE_URL: http://content-service:9082
+      JAVA_OPTS: -Xmx256m -Xss512k -XX:+UseSerialGC -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError
+    volumes:
+      - /var/lib/my-website/attachments:/data/attachments
+    mem_limit: 512m
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9083/actuator/health | grep -q UP"]
+
+  social-service:
+    <<: *app
+    image: my-website/social-service:${IMAGE_TAG:-latest}
+    environment:
+      <<: *db-env
+      CONTENT_SERVICE_URL: http://content-service:9082
+      JAVA_OPTS: -Xmx256m -Xss512k -XX:+UseSerialGC -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError
+    mem_limit: 512m
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9084/actuator/health | grep -q UP"]
+
+  gateway-service:
+    image: my-website/gateway-service:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:9081
+      CONTENT_SERVICE_URL: http://content-service:9082
+      ENGAGEMENT_SERVICE_URL: http://engagement-service:9083
+      SOCIAL_SERVICE_URL: http://social-service:9084
+      JAVA_OPTS: -Xmx192m -Xss512k -XX:+UseSerialGC -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError
+    ports:
+      - "127.0.0.1:9080:9080"
+    networks: [backend]
+    mem_limit: 384m
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9080/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  mysql-data:
+    external: true
+    name: my-website-mysql-data

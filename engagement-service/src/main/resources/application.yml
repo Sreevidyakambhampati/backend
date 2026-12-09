@@ -1,0 +1,33 @@
+server:
+  port: ${ENGAGEMENT_PORT:9083}
+  forward-headers-strategy: none
+
+spring:
+  application:
+    name: engagement-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3317}/${ENGAGEMENT_DB:ak_engagement}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  internal-token: ${INTERNAL_TOKEN}
+  content-service-url: ${CONTENT_SERVICE_URL:http://localhost:9082}
+  attachment-dir: ${ATTACHMENT_DIR:./data/attachments}
+  time-zone: ${APP_TIME_ZONE:Asia/Kolkata}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

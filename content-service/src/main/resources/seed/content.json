@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T09:00:00.000Z",
+  "profile": {
+    "nameEn": "Vangaveeti Asha Kiran",
+    "nameTe": "వంగవీటి ఆశా కిరణ్",
+    "tagline": "A Legacy of Service. A Vision for Tomorrow.",
+    "taglineTe": "సేవా వారసత్వం. రేపటి కోసం ఒక దృక్పథం.",
+    "designation": "",
+    "intro": "This introduction will describe who she is, the values she carries forward and the people she serves. It is editable from the admin console and should be replaced with text approved by her office.",
+    "shortBio": "Two-sentence biography approved by the office. Edit it in Admin → Profile Management.",
+    "quote": "A short quote in her own words will appear here once it is approved by the office.",
+    "portraitUrl": "",
+    "coverUrl": "",
+    "email": "",
+    "whatsapp": "",
+    "address": "",
+    "responseTime": "Our team reviews every message and replies as soon as possible.",
+    "stats": [
+      { "label": "Years in public life", "value": "" },
+      { "label": "Communities reached", "value": "" },
+      { "label": "Initiatives led", "value": "" }
+    ],
+    "about": {
+      "background": "Personal background will be added here after it is verified by the office.",
+      "legacy": "The family's history of public service will be described here after it is verified by the office.",
+      "journey": "Her journey into public life will be described here after it is verified by the office.",
+      "commitment": "A closing statement of her commitment to public service, in her words, will appear here.",
+      "values": [
+        { "title": "Service", "text": "Description to be defined with the office." },
+        { "title": "Integrity", "text": "Description to be defined with the office." },
+        { "title": "Accessibility", "text": "Description to be defined with the office." },
+        { "title": "Progress", "text": "Description to be defined with the office." }
+      ]
+    },
+    "social": {
+      "instagram": "",
+      "facebook": "",
+      "youtube": "",
+      "x": "",
+      "linkedin": "",
+      "whatsappChannel": ""
+    },
+    "socialHandles": {
+      "instagram": "",
+      "facebook": "",
+      "youtube": "",
+      "x": "",
+      "linkedin": "",
+      "whatsappChannel": ""
+    }
+  },
+  "settings": {
+    "metaTitle": "Vangaveeti Asha Kiran — Official Website",
+    "metaDescription": "The official website of Vangaveeti Asha Kiran. Her journey, public service, events, updates and ways to connect.",
+    "heroStyle": "arch",
+    "defaultLanguage": "en",
+    "nav": [
+      { "key": "home", "label": "Home", "enabled": true },
+      { "key": "about", "label": "About", "enabled": true },
+      { "key": "journey", "label": "Her Journey", "enabled": true },
+      { "key": "service", "label": "Public Service", "enabled": true },
+      { "key": "events", "label": "Events", "enabled": true },
+      { "key": "updates", "label": "Updates", "enabled": true },
+      { "key": "gallery", "label": "Gallery", "enabled": true },
+      { "key": "social", "label": "Social Media", "enabled": true },
+      { "key": "appointments", "label": "Appointments", "enabled": true },
+      { "key": "contact", "label": "Contact", "enabled": true }
+    ]
+  },
+  "journey": [
+    { "id": "j1", "order": 1, "year": "Year", "category": "Early Life", "title": "Roots and upbringing", "description": "A verified early-life milestone will be added here by the office.", "imageUrl": "", "tone": "warm person", "relatedLabel": "", "relatedUrl": "" },
+    { "id": "j2", "order": 2, "year": "Year", "category": "Family Legacy", "title": "The family legacy", "description": "A verified milestone from the family's history of public service will be added here.", "imageUrl": "", "tone": "dark person", "relatedLabel": "", "relatedUrl": "" },
+    { "id": "j3", "order": 3, "year": "Year", "category": "Public Life", "title": "Entering public life", "description": "Her first public role or engagement will be described here once verified.", "imageUrl": "", "tone": "scene", "relatedLabel": "Related events", "relatedUrl": "/events" },
+    { "id": "j4", "order": 4, "year": "Today", "category": "Recent", "title": "Serving the people", "description": "Her current focus and work, as described by the office.", "imageUrl": "", "tone": "rose person", "relatedLabel": "Latest updates", "relatedUrl": "/updates" }
+  ],
+  "services": [
+    { "id": "s1", "title": "Community interaction meetings", "category": "Community Interactions", "date": "2026-12-01", "description": "Regular meetings where residents share local concerns directly with her team, followed up through the enquiries desk.", "imageUrl": "", "tone": "scene" },
+    { "id": "s2", "title": "Women's self-help group outreach", "category": "Women & Youth", "date": "2026-11-24", "description": "Listening sessions with women's self-help groups on livelihoods, savings and access to schemes.", "imageUrl": "", "tone": "warm person" },
+    { "id": "s3", "title": "Ward-level public meeting", "category": "Public Meetings", "date": "2026-11-18", "description": "An open public meeting to hear from residents and explain ongoing work in the area.", "imageUrl": "", "tone": "rose scene" },
+    { "id": "s4", "title": "Neighbourhood clean-up drive", "category": "Community Development", "date": "2026-11-09", "description": "Volunteers and residents came together to clean public spaces and plan regular upkeep.", "imageUrl": "", "tone": "slate scene" },
+    { "id": "s5", "title": "Grievance follow-up camp", "category": "Public Grievances", "date": "2026-10-28", "description": "A day set aside to follow up on grievances received through Public Connect and share progress with the people who raised them.", "imageUrl": "", "tone": "dark person" },
+    { "id": "s6", "title": "Free health check-up camp", "category": "Social Initiatives", "date": "2026-10-15", "description": "Basic health screening organised with local volunteers and medical professionals.", "imageUrl": "", "tone": "warm scene" }
+  ],
+  "events": [
+    { "id": "e1", "slug": "community-interaction-meet", "title": "Community Interaction Meet", "category": "Community", "status": "published", "date": "2026-12-14", "startTime": "10:00", "endTime": "13:00", "venue": "Community Hall", "city": "Vijayawada", "mapUrl": "", "posterUrl": "", "tone": "scene", "description": "An open session for residents to meet her, share local concerns and suggest ideas for the area. Everyone is welcome; no registration is needed.", "agenda": [ { "time": "10:00", "item": "Welcome and introductions" }, { "time": "10:30", "item": "Open interaction with residents" }, { "time": "12:30", "item": "Closing remarks" } ], "summary": "", "mediaCount": 0 },
+    { "id": "e2", "slug": "womens-shg-gathering", "title": "Women's Self-Help Group Gathering", "category": "Women & Youth", "status": "published", "date": "2026-12-21", "startTime": "16:00", "endTime": "18:00", "venue": "Town Function Hall", "city": "Guntur", "mapUrl": "", "posterUrl": "", "tone": "rose person", "description": "A gathering with members of women's self-help groups to discuss livelihoods, savings and access to support schemes.", "agenda": [ { "time": "16:00", "item": "Welcome" }, { "time": "16:20", "item": "Group discussions" }, { "time": "17:30", "item": "Questions and next steps" } ], "summary": "", "mediaCount": 0 },
+    { "id": "e3", "slug": "youth-dialogue-session", "title": "Youth Dialogue Session", "category": "Women & Youth", "status": "published", "date": "2027-01-05", "startTime": "11:00", "endTime": "12:30", "venue": "College Auditorium", "city": "Eluru", "mapUrl": "", "posterUrl": "", "tone": "warm scene", "description": "A conversation with students and young professionals about education, skills and employment.", "agenda": [], "summary": "", "mediaCount": 0 },
+    { "id": "e4", "slug": "health-camp-visit", "title": "Health Camp Visit", "category": "Public Service", "status": "draft", "date": "2027-01-12", "startTime": "09:00", "endTime": "12:00", "venue": "Venue to be confirmed", "city": "Tenali", "mapUrl": "", "posterUrl": "", "tone": "slate scene", "description": "Visit to a free health check-up camp organised with local volunteers.", "agenda": [], "summary": "", "mediaCount": 0 },
+    { "id": "e5", "slug": "ward-public-meeting", "title": "Ward Public Meeting", "category": "Public Meetings", "status": "published", "date": "2026-11-18", "startTime": "17:00", "endTime": "19:00", "venue": "Municipal Ground", "city": "Vijayawada", "mapUrl": "", "posterUrl": "", "tone": "scene", "description": "An open public meeting with residents of the ward.", "agenda": [], "summary": "Residents raised concerns about street lighting, drainage and drinking water. Each concern was logged for follow-up.", "mediaCount": 12 },
+    { "id": "e6", "slug": "shg-outreach-meeting", "title": "Self-Help Group Outreach", "category": "Women & Youth", "status": "published", "date": "2026-11-24", "startTime": "15:00", "endTime": "17:00", "venue": "Community Centre", "city": "Machilipatnam", "mapUrl": "", "posterUrl": "", "tone": "warm person", "description": "Outreach meeting with local self-help groups.", "agenda": [], "summary": "Members shared their experience with savings groups and asked for help reaching banks and training programmes.", "mediaCount": 8 },
+    { "id": "e7", "slug": "clean-up-drive", "title": "Neighbourhood Clean-up Drive", "category": "Community", "status": "published", "date": "2026-11-09", "startTime": "07:00", "endTime": "10:00", "venue": "Riverside Park", "city": "Vijayawada", "mapUrl": "", "posterUrl": "", "tone": "slate scene", "description": "A morning clean-up drive with volunteers.", "agenda": [], "summary": "Volunteers and residents cleaned the park and agreed on a monthly upkeep plan.", "mediaCount": 20 },
+    { "id": "e8", "slug": "health-check-up-camp", "title": "Free Health Check-up Camp", "category": "Public Service", "status": "published", "date": "2026-10-15", "startTime": "09:00", "endTime": "14:00", "venue": "Primary School", "city": "Eluru", "mapUrl": "", "posterUrl": "", "tone": "rose scene", "description": "Basic health screening camp.", "agenda": [], "summary": "Basic screening was offered to residents with the help of volunteer doctors.", "mediaCount": 15 }
+  ],
+  "updates": [
+    { "id": "u1", "slug": "community-interaction-meet-announced", "title": "Community Interaction Meet announced for 14 December", "category": "Event Announcement", "status": "published", "important": true, "publishAt": "2026-12-08T09:00:00.000Z", "imageUrl": "", "tone": "scene", "summary": "Residents are invited to an open Community Interaction Meet on 14 December to share concerns and ideas.", "body": "Residents are invited to an open Community Interaction Meet on Monday, 14 December, from 10:00 AM at the Community Hall.\n\nThe session is open to everyone. Residents can raise local concerns, ask questions and suggest ideas. Every concern will be logged and followed up by the team.\n\nNo registration is needed. For accessibility support, please write to us through Public Connect." },
+    { "id": "u2", "slug": "public-connect-now-open", "title": "Public Connect is now open on the official website", "category": "Announcement", "status": "published", "important": false, "publishAt": "2026-12-02T10:00:00.000Z", "imageUrl": "", "tone": "warm person", "summary": "Share a concern, suggestion or invitation online and receive a reference number to follow up.", "body": "You can now reach the team directly through the Public Connect page on this website.\n\nEach message receives a reference number. Keep it to follow up on your message.\n\nPublic Connect accepts general enquiries, public grievances, event invitations, social service requests, suggestions and media enquiries." },
+    { "id": "u3", "slug": "ward-meeting-follow-up", "title": "Follow-up on concerns raised at the ward public meeting", "category": "Important Update", "status": "published", "important": false, "publishAt": "2026-11-28T08:30:00.000Z", "imageUrl": "", "tone": "slate scene", "summary": "An update on the street lighting, drainage and drinking water concerns raised by residents.", "body": "At the ward public meeting on 18 November, residents raised concerns about street lighting, drainage and drinking water.\n\nEach concern has been logged and shared with the relevant offices. Residents who raised a concern through Public Connect can use their reference number to follow up." },
+    { "id": "u4", "slug": "statement-on-community-participation", "title": "A note of thanks for community participation", "category": "Public Statement", "status": "published", "important": false, "publishAt": "2026-11-21T12:00:00.000Z", "imageUrl": "", "tone": "dark person", "summary": "Thank you to everyone who took part in this month's community programmes.", "body": "Thank you to every resident, volunteer and family who took part in this month's community programmes.\n\nYour time, questions and ideas shape the work ahead." },
+    { "id": "u5", "slug": "clean-up-drive-press-release", "title": "Press release: Neighbourhood clean-up drive", "category": "Press Release", "status": "published", "important": false, "publishAt": "2026-11-10T07:00:00.000Z", "imageUrl": "", "tone": "warm scene", "summary": "Volunteers and residents joined a morning clean-up drive at Riverside Park.", "body": "Volunteers and residents joined a morning clean-up drive at Riverside Park on 9 November.\n\nParticipants agreed on a monthly upkeep plan for the park. Media enquiries can be sent through Public Connect." },
+    { "id": "u6", "slug": "health-camp-coverage", "title": "Media coverage of the free health check-up camp", "category": "Media Coverage", "status": "published", "important": false, "publishAt": "2026-10-17T09:00:00.000Z", "imageUrl": "", "tone": "rose scene", "summary": "A round-up of coverage of the health check-up camp held on 15 October.", "body": "The free health check-up camp held on 15 October was covered by local media.\n\nLinks to coverage will be added here by the media team." },
+    { "id": "u7", "slug": "youth-dialogue-announcement", "title": "Youth Dialogue Session on 5 January", "category": "Event Announcement", "status": "scheduled", "important": false, "publishAt": "2026-12-15T03:30:00.000Z", "imageUrl": "", "tone": "rose person", "summary": "Students and young professionals are invited to a dialogue on education, skills and employment.", "body": "Students and young professionals are invited to a Youth Dialogue Session on 5 January at the College Auditorium." }
+  ],
+  "albums": [
+    { "id": "a1", "name": "Community Meet · Dec" },
+    { "id": "a2", "name": "Public Meetings" },
+    { "id": "a3", "name": "Personal" },
+    { "id": "a4", "name": "Videos" }
+  ],
+  "gallery": [
+    { "id": "g1", "type": "image", "title": "Address at a community meeting", "category": "Public Meetings", "date": "2026-12-01", "url": "", "tone": "person", "featured": true, "albumId": "a2", "alt": "Asha Kiran speaking at a community meeting", "videoUrl": "" },
+    { "id": "g2", "type": "image", "title": "Residents gathering", "category": "Events", "date": "2026-12-01", "url": "", "tone": "scene", "featured": true, "albumId": "a1", "alt": "Residents gathered at a community event", "videoUrl": "" },
+    { "id": "g3", "type": "image", "title": "Interaction with elders", "category": "Public Service", "date": "2026-11-28", "url": "", "tone": "warm person", "featured": true, "albumId": "a1", "alt": "Asha Kiran talking with elderly residents", "videoUrl": "" },
+    { "id": "g4", "type": "image", "title": "Self-help group meeting", "category": "Public Meetings", "date": "2026-11-24", "url": "", "tone": "rose scene", "featured": true, "albumId": "a2", "alt": "Women's self-help group meeting", "videoUrl": "" },
+    { "id": "g5", "type": "video", "title": "Speech highlights", "category": "Videos", "date": "2026-11-18", "url": "", "tone": "dark person", "featured": true, "albumId": "a4", "alt": "Video thumbnail of speech highlights", "videoUrl": "" },
+    { "id": "g6", "type": "image", "title": "Ward public meeting", "category": "Public Meetings", "date": "2026-11-18", "url": "", "tone": "slate scene", "featured": true, "albumId": "a2", "alt": "Crowd at a ward public meeting", "videoUrl": "" },
+    { "id": "g7", "type": "image", "title": "Portrait", "category": "Personal", "date": "2026-11-12", "url": "", "tone": "person", "featured": false, "albumId": "a3", "alt": "Portrait of Asha Kiran", "videoUrl": "" },
+    { "id": "g8", "type": "image", "title": "Clean-up drive volunteers", "category": "Public Service", "date": "2026-11-09", "url": "", "tone": "warm scene", "featured": false, "albumId": "", "alt": "Volunteers at a clean-up drive", "videoUrl": "" },
+    { "id": "g9", "type": "image", "title": "Youth interaction", "category": "Events", "date": "2026-11-02", "url": "", "tone": "rose person", "featured": false, "albumId": "", "alt": "Asha Kiran with young people", "videoUrl": "" },
+    { "id": "g10", "type": "image", "title": "Press coverage", "category": "Media Coverage", "date": "2026-10-17", "url": "", "tone": "scene", "featured": false, "albumId": "", "alt": "Newspaper coverage of an event", "videoUrl": "" },
+    { "id": "g11", "type": "image", "title": "Family archive photograph", "category": "Personal", "date": "", "url": "", "tone": "dark", "featured": false, "albumId": "a3", "alt": "Archive family photograph", "videoUrl": "" },
+    { "id": "g12", "type": "image", "title": "Health camp", "category": "Public Service", "date": "2026-10-15", "url": "", "tone": "slate person", "featured": false, "albumId": "", "alt": "Health check-up camp", "videoUrl": "" },
+    { "id": "g13", "type": "video", "title": "Weekly message", "category": "Videos", "date": "2026-10-10", "url": "", "tone": "warm scene", "featured": false, "albumId": "a4", "alt": "Video thumbnail of a weekly message", "videoUrl": "" },
+    { "id": "g14", "type": "image", "title": "Office visit", "category": "Public Meetings", "date": "2026-10-05", "url": "", "tone": "rose", "featured": false, "albumId": "a2", "alt": "Visitors at the office", "videoUrl": "" }
+  ]
+}

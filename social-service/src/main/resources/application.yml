@@ -1,0 +1,29 @@
+server:
+  port: ${SOCIAL_PORT:9084}
+  forward-headers-strategy: none
+
+spring:
+  application:
+    name: social-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3317}/${SOCIAL_DB:ak_social}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  internal-token: ${INTERNAL_TOKEN}
+  content-service-url: ${CONTENT_SERVICE_URL:http://localhost:9082}
+  # simulate = no request is sent to social networks (safe default until platform apps are approved)
+  publish-mode: ${SOCIAL_PUBLISH_MODE:simulate}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

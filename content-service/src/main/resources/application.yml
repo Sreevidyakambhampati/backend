@@ -1,0 +1,43 @@
+server:
+  port: ${CONTENT_PORT:9082}
+  forward-headers-strategy: none
+
+spring:
+  application:
+    name: content-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3317}/${CONTENT_DB:ak_content}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  servlet:
+    multipart:
+      max-file-size: 16MB
+      max-request-size: 17MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  internal-token: ${INTERNAL_TOKEN}
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  # Absolute URL prefix for uploaded files as seen by browsers (through the gateway).
+  public-files-url: ${PUBLIC_FILES_URL:http://localhost:9080/api/v1}
+  # Prefix stored in image URLs. Production: "/uploads" (Nginx serves the upload directory on every host,
+  # so URLs don't contain a domain). Development default: the gateway's /files endpoint.
+  public-files-base: ${PUBLIC_FILES_BASE:${app.public-files-url}/files}
+  time-zone: ${APP_TIME_ZONE:Asia/Kolkata}
+  media:
+    sweep-enabled: ${MEDIA_SWEEP_ENABLED:true}
+    grace-days: ${MEDIA_GRACE_DAYS:7}
+    purge-days: ${MEDIA_PURGE_DAYS:30}
+    reference-schemas: ${MEDIA_REFERENCE_SCHEMAS:${CONTENT_DB:ak_content},${SOCIAL_DB:ak_social}}
+  seed-content: ${SEED_CONTENT:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

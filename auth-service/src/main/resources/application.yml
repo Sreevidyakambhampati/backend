@@ -1,0 +1,49 @@
+server:
+  port: ${AUTH_PORT:9081}
+  forward-headers-strategy: none
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3317}/${AUTH_DB:ak_auth}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl-minutes: ${JWT_TTL_MINUTES:480}
+  internal-token: ${INTERNAL_TOKEN}
+  admin-app-url: ${ADMIN_APP_URL:http://localhost:5174}
+  mail-from: ${MAIL_FROM:no-reply@localhost}
+  totp-issuer: ${TOTP_ISSUER:Asha Kiran Admin}
+  # Admin two-step verification (TOTP). false = email + password only. Set true to require it again.
+  admin-mfa-enabled: ${ADMIN_MFA_ENABLED:false}
+  bootstrap:
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    name: ${BOOTSTRAP_ADMIN_NAME:Super Admin}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    mail:
+      enabled: false
