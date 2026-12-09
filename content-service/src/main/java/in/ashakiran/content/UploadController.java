@@ -75,6 +75,10 @@ public class UploadController {
     Path tmp = Files.createTempFile(dir, ".upload-", ".part");
     try {
       Files.write(tmp, bytes);
+      // Temp files are created owner-only (0600); public images must be readable by the web server.
+      try {
+        Files.setPosixFilePermissions(tmp, java.nio.file.attribute.PosixFilePermissions.fromString("rw-r--r--"));
+      } catch (UnsupportedOperationException ignored) { /* non-POSIX file system (local Windows dev) */ }
       Files.move(tmp, target, StandardCopyOption.ATOMIC_MOVE);
     } finally {
       Files.deleteIfExists(tmp);
